@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A cyclic interval is a set $\\{i+j\\mid j\\in\\mathbb{Z},\\,0\\le j<\\ell\\}$ of residues in $\\mathbb{Z}/m\\mathbb{Z}$ for some $i\\in\\mathbb{Z}/m\\mathbb{Z}$ and integer $0\\le\\ell\\le m$.",
+      "id": "cyclic-interval-definition",
+      "lean_fragment": "def oddCycleInterval {m : ℕ} (i : ZMod m) (l : ℕ) : Finset (ZMod m) :=\n  (range l).image fun j : ℕ => i + (j : ZMod m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive odd integer $m$ and every nonempty proper subset $X$ of $\\mathbb{Z}/m\\mathbb{Z}$, there is a cyclic interval $W$ such that\n\n$$\n|W\\triangle X|<\\min\\{|W|,\\,m-|W|\\}.\n$$",
+      "id": "interval-inequality",
+      "lean_fragment": "  (∀ (m : ℕ), Odd m → ∀ X : Finset (ZMod m), X.Nonempty → (∃ j : ZMod m, j ∉ X) →\n    ∃ i : ZMod m, ∃ l : ℕ, l ≤ m ∧\n      (oddCycleInterval i l ∆ X).card <\n        min (oddCycleInterval i l).card (m - (oddCycleInterval i l).card)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A binary Cayley host of dimension $k$ has vertex group $(\\mathbb{Z}/2\\mathbb{Z})^k$ and an arbitrary connection set $S$ in that group. Distinct vertices $u,v$ are adjacent exactly when $v-u\\in S$. An isometric embedding is an injection preserving shortest-path distances between all pairs of cycle vertices.",
+      "id": "binary-cayley-isometry",
+      "lean_fragment": "def oddCycleAdmitsBinaryEmbedding {α : Type*} (G : SimpleGraph α) (k : ℕ) : Prop :=\n  ∃ (S : Set (Fin k → ZMod 2)) (f : α ↪ (Fin k → ZMod 2)),\n    ∀ x y, (SimpleGraph.addCayley S).edist (f x) (f y) = G.edist x y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where $k_{\\min}(C_m)$ is the least dimension of a binary Cayley host admitting an isometric embedding of the cycle $C_m$.",
+      "id": "least-dimension-definition",
+      "lean_fragment": "noncomputable def oddCycleBinaryMinDimension {α : Type*} (G : SimpleGraph α) : ℕ :=\n  sInf {k | oddCycleAdmitsBinaryEmbedding G k}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture states as a consequence that every odd integer $m\\ge 3$ satisfies\n\n$$\nk_{\\min}(C_m)=m-1,\n$$\n\nwhere $k_{\\min}(C_m)$ is the least dimension of a binary Cayley host admitting an isometric embedding of the cycle $C_m$.",
+      "id": "odd-cycle-dimension",
+      "lean_fragment": "  (∀ (m : ℕ), 3 ≤ m → Odd m → oddCycleBinaryMinDimension (cycleGraph m) = m - 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-becdf436e10018c8d20ba8cbfc4afb591aca69ab",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses both universal claims, including the strict interval inequality and the exact binary Cayley dimension, with all-pairs shortest-path isometry.",
+      "credit": "Rigobert Fokam Souop and Laurent Bitjoka posed Conjecture 1 in arXiv:2607.07939v1. They prove Lemma 3 in the covering-arc case, report exhaustive checks through odd order 17, and give the dimension consequence whenever the lemma holds. TrureTuring provides the later fixed Lean proof of both full clauses.",
+      "motivation": "The cyclic interval inequality rules out zero-sum relations from proper nonempty sets of edge increments in an isometrically embedded odd cycle. It would make the universal binary upper bound sharp for every simple odd cycle.",
+      "statement": "For every positive odd integer $m$ and every nonempty proper subset $X$ of $\\mathbb{Z}/m\\mathbb{Z}$, there is a cyclic interval $W$ such that\n\n$$\n|W\\triangle X|<\\min\\{|W|,\\,m-|W|\\}.\n$$\n\nThe conjecture states as a consequence that every odd integer $m\\ge 3$ satisfies\n\n$$\nk_{\\min}(C_m)=m-1,\n$$\n\nwhere $k_{\\min}(C_m)$ is the least dimension of a binary Cayley host admitting an isometric embedding of the cycle $C_m$.",
+      "title": "Fokam Souop and Bitjoka’s Conjecture 1 on Cyclic Intervals and the Binary Cayley Dimension of Odd Cycles"
+    },
+    "zh": {
+      "contribution": "冻结命题完整保留严格循环区间不等式和最小二元凯莱维数等式的量词范围，并要求嵌入保持每对顶点之间的最短路径距离。",
+      "credit": "Rigobert Fokam Souop 和 Laurent Bitjoka 在 arXiv:2607.07939v1 提出猜想 1。他们证明引理 3 的覆盖弧情形，报告奇数阶至 17 的穷举检验，并在引理成立时推出维数等式。TrureTuring 后续给出两项完整命题的固定 Lean 证明。",
+      "motivation": "循环区间不等式排除奇圈等距嵌入中由非空真边集形成的零和关系，并使二元凯莱宿主的一般维数上界在每个简单奇圈上取到。",
+      "statement": "对每个正奇整数 $m$ 和 $\\mathbb{Z}/m\\mathbb{Z}$ 的每个非空真子集 $X$，都存在一个循环区间 $W$，使得\n\n$$\n|W\\triangle X|<\\min\\{|W|,\\,m-|W|\\}.\n$$\n\n猜想还给出上述不等式的推论。对每个奇整数 $m\\ge 3$，都有\n\n$$\nk_{\\min}(C_m)=m-1,\n$$\n\n其中 $k_{\\min}(C_m)$ 是允许将圈图 $C_m$ 等距嵌入其中的二元凯莱宿主的最小维数。",
+      "title": "Fokam Souop 与 Bitjoka 关于循环区间和奇圈二元凯莱维数的猜想 1"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-070955-1591-FokamSouopBitjokaOddCycleBinaryCayley",
+  "review_scope": {
+    "boundary_cases": "Modulus one has no eligible X. Empty and full intervals cannot meet the strict bound. The dimension clause starts at the triangle and asserts an attained minimum.",
+    "correspondence": {
+      "conclusion": "A single arc satisfies the strict inequality against both sizes. The second conjunct fixes the least admissible binary dimension to m minus one.",
+      "correspondence": "Both language versions preserve the strict inequality and the dimension equality. The corresponding Lean clauses are conjoined, and the source identifies the second as a consequence via Theorem 5.",
+      "definitions": "The Lean target uses modular interval images, Finset symmetric difference and cardinality, and binary additive Cayley graphs with all-pairs isometric embeddings.",
+      "hypotheses": "The first clause uses a positive odd modulus and a nonempty proper subset. The graph clause separately uses simple odd cycles of order at least three.",
+      "reviewer": "site-review-GkLESlEFKBQmceb3TROdsQCGicKYAb6ucnHfrRwfrmI",
+      "scope": "The two conjuncts express the whole of Conjecture 1 and its stated consequence. The Petersen host-order problem and empirical dividend questions have distinct source coordinates.",
+      "source_statement": "Conjecture 1 on p. 11 asserts Lemma 3 for all odd moduli and states the resulting exact least binary dimension for all odd cycles."
+    },
+    "dependencies": "The frozen proposition imports Mathlib. Lemma 3 gives the source inequality and Theorem 5 gives the dimension consequence. The separate proof cites the fixed TrureTuring result for both clauses.",
+    "domains": "The modulus and graph order are natural numbers in their respective odd ranges. X is a finite set of residues and the binary host group is Fin k → ZMod 2 for a natural dimension k.",
+    "nonvacuity": "There are eligible subsets at modulus three and the triangle is a graph in scope. The binary upper bound ensures the dimension set in the infimum is inhabited.",
+    "preparer": "site-publication-becdf436e10018c8d20ba8cbfc4afb591aca69ab",
+    "reviewer": "site-review-GkLESlEFKBQmceb3TROdsQCGicKYAb6ucnHfrRwfrmI",
+    "source_sha256": "ca0ec8608fa8be4f335a20ff362942beb56b274df6da1ed76f5be30e118d29a5",
+    "target_digest": "f8ae7c922341f9bb6d26d2dba049f442d8710d0cec34d320593b95656f59c098"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rigobert Fokam Souop",
+      "Laurent Bitjoka"
+    ],
+    "locator": "arXiv:2607.07939v1, §4, Conjecture 1, printed and PDF p. 11. The cyclic interval inequality is Lemma 3 (p. 10), and the dimension reduction is Theorem 5 (p. 11). The minimum is defined in §1 (p. 4).",
+    "path": "README.md",
+    "prior_credit": "Fokam Souop and Bitjoka prove the covering-arc case in Lemma 3, report exhaustive verification for odd m ≤ 17, and deduce the dimension formula in Theorem 5 whenever the interval lemma holds. TrureTuring’s fixed Lean theorem proves both clauses over their full ranges.",
+    "revision": "becdf436e10018c8d20ba8cbfc4afb591aca69ab",
+    "sha256": "ca0ec8608fa8be4f335a20ff362942beb56b274df6da1ed76f5be30e118d29a5"
+  },
+  "source_digest": "ca0ec8608fa8be4f335a20ff362942beb56b274df6da1ed76f5be30e118d29a5",
+  "sources": {
+    "README.md": {
+      "sha256": "ca0ec8608fa8be4f335a20ff362942beb56b274df6da1ed76f5be30e118d29a5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Finset SimpleGraph\nopen scoped symmDiff\n\n/-- The consecutive residues starting at i, with offsets less than l. -/\ndef oddCycleInterval {m : ℕ} (i : ZMod m) (l : ℕ) : Finset (ZMod m) :=\n  (range l).image fun j : ℕ => i + (j : ZMod m)\n\n/-- The graph admits an isometric embedding into a binary Cayley graph of dimension k. -/\ndef oddCycleAdmitsBinaryEmbedding {α : Type*} (G : SimpleGraph α) (k : ℕ) : Prop :=\n  ∃ (S : Set (Fin k → ZMod 2)) (f : α ↪ (Fin k → ZMod 2)),\n    ∀ x y, (SimpleGraph.addCayley S).edist (f x) (f y) = G.edist x y\n\n/-- The least dimension admitting such an embedding. -/\nnoncomputable def oddCycleBinaryMinDimension {α : Type*} (G : SimpleGraph α) : ℕ :=\n  sInf {k | oddCycleAdmitsBinaryEmbedding G k}\n\n/-- Fokam Souop and Bitjoka, arXiv:2607.07939v1, §4, Conjecture 1. -/\ndef wishpool_target_prop : Prop :=\n  (∀ (m : ℕ), Odd m → ∀ X : Finset (ZMod m), X.Nonempty → (∃ j : ZMod m, j ∉ X) →\n    ∃ i : ZMod m, ∃ l : ℕ, l ≤ m ∧\n      (oddCycleInterval i l ∆ X).card <\n        min (oddCycleInterval i l).card (m - (oddCycleInterval i l).card)) ∧\n  (∀ (m : ℕ), 3 ≤ m → Odd m → oddCycleBinaryMinDimension (cycleGraph m) = m - 1)\n",
+    "state": "preparing",
+    "target_digest": "f8ae7c922341f9bb6d26d2dba049f442d8710d0cec34d320593b95656f59c098"
+  },
+  "target_id": "proposition"
+}

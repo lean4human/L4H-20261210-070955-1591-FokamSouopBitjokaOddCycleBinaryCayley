@@ -24,6 +24,30 @@
           "value": "循环区间不等式排除了奇圈等距嵌入中由非空真边集形成的零和关系。所得最小维数达到二元宿主的一般上界，即顶点数减一。"
         }
       },
+      "review": {
+        "boundary_cases": "Modulus one has no eligible X. Empty and full intervals cannot meet the strict bound. The dimension clause starts at the triangle and asserts an attained minimum.",
+        "correspondence": {
+          "conclusion": "A single arc satisfies the strict inequality against both sizes. The second conjunct fixes the least admissible binary dimension to m minus one.",
+          "correspondence": "Both language versions preserve the strict inequality and the dimension equality. The corresponding Lean clauses are conjoined, and the source identifies the second as a consequence via Theorem 5.",
+          "definitions": "The Lean target uses modular interval images, Finset symmetric difference and cardinality, and binary additive Cayley graphs with all-pairs isometric embeddings.",
+          "hypotheses": "The first clause uses a positive odd modulus and a nonempty proper subset. The graph clause separately uses simple odd cycles of order at least three.",
+          "reviewer": "site-review-GkLESlEFKBQmceb3TROdsQCGicKYAb6ucnHfrRwfrmI",
+          "scope": "The two conjuncts express the whole of Conjecture 1 and its stated consequence. The Petersen host-order problem and empirical dividend questions have distinct source coordinates.",
+          "source_statement": "Conjecture 1 on p. 11 asserts Lemma 3 for all odd moduli and states the resulting exact least binary dimension for all odd cycles."
+        },
+        "dependencies": "The frozen proposition imports Mathlib. Lemma 3 gives the source inequality and Theorem 5 gives the dimension consequence. The separate proof cites the fixed TrureTuring result for both clauses.",
+        "domains": "The modulus and graph order are natural numbers in their respective odd ranges. X is a finite set of residues and the binary host group is Fin k → ZMod 2 for a natural dimension k.",
+        "evidence": {
+          "audit_sha256": "8b1302a1de874b786922829ca4c6c6858f326809e6832273255f236e9cc7df58",
+          "owner_pull_request": 1,
+          "proposal_sha256": "98cd9998a8340c727b303c568a866f9202177e1995bf3fc105e94bfcc9d1f749"
+        },
+        "nonvacuity": "There are eligible subsets at modulus three and the triangle is a graph in scope. The binary upper bound ensures the dimension set in the infimum is inhabited.",
+        "preparer": "site-publication-becdf436e10018c8d20ba8cbfc4afb591aca69ab",
+        "reviewer": "site-review-GkLESlEFKBQmceb3TROdsQCGicKYAb6ucnHfrRwfrmI",
+        "source_sha256": "ca0ec8608fa8be4f335a20ff362942beb56b274df6da1ed76f5be30e118d29a5",
+        "target_digest": "f8ae7c922341f9bb6d26d2dba049f442d8710d0cec34d320593b95656f59c098"
+      },
       "source": {
         "authors": [
           "Rigobert Fokam Souop",
@@ -35,7 +59,7 @@
         "revision": "becdf436e10018c8d20ba8cbfc4afb591aca69ab",
         "sha256": "ca0ec8608fa8be4f335a20ff362942beb56b274df6da1ed76f5be30e118d29a5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f8ae7c922341f9bb6d26d2dba049f442d8710d0cec34d320593b95656f59c098"
     }
   }
