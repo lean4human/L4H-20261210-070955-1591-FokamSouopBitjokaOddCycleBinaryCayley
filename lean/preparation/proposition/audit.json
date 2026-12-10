@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Length zero gives the empty arc and length m gives the full group when m is positive. Neither can satisfy a strict bound with right-hand side zero.",
+      "clause": "cyclic-interval-definition",
+      "conclusion": "Each pair i and l defines the same interval W used for both cardinalities in the interval inequality.",
+      "definitions": "The image of Finset.range l under j ↦ i + (j : ZMod m) gives consecutive residues with wraparound, exactly as in the frozen definition.",
+      "dependencies": "Finset.range, finite images and addition in ZMod supply the interval, with the length bound recorded in the first conjunct.",
+      "hypotheses": "The witness has l ≤ m and l is natural, which gives the inclusive length bounds. The Odd m premise ensures a positive modulus.",
+      "nonvacuity": "For positive m the definition includes every singleton by taking length one. For l ≤ m the offsets are distinct modulo m and the interval has l elements.",
+      "quantifiers": "The start ranges over all residues modulo m, and the interval uses each integer offset j from zero up to its length l exclusive.",
+      "scope_and_credit": "The frozen definition makes explicit the arc in cyclic order used by the paper in §4. It places no additional condition on where X lies.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Modulus one has no eligible X and zero fails Odd m. Since |W| ≤ m, natural subtraction gives the correct complement size without truncation.",
+      "clause": "interval-inequality",
+      "conclusion": "The first conjunct requires the symmetric-difference cardinality to be strictly less than both |W| and m − |W| for a single arc of length l ≤ m.",
+      "definitions": "The interval helper denotes W. Finset symmetric difference and card give the left side, and min compares the interval and its complement sizes.",
+      "dependencies": "The Lean clause needs the interval helper and Finset symmetric difference from Mathlib. Lemma 3 gives the original inequality and its partial verification.",
+      "hypotheses": "Odd m gives exactly the positive odd moduli. X.Nonempty and a residue absent from X together encode the nonempty proper subset premise.",
+      "nonvacuity": "A singleton in the residues modulo three realizes the antecedents. The universal claim includes the cases outside the covering-arc regime and above order 17.",
+      "quantifiers": "For every odd natural m and every eligible finite residue subset X, the witnesses i and l may depend on both m and X.",
+      "scope_and_credit": "The first conjunct is the universal extension requested by Fokam Souop and Bitjoka’s Conjecture 1. They prove the covering-arc case and report checks through odd m = 17.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero generator cannot produce a loop in a simple graph. If a host has multiple components, the distance requirement places all cycle images in one component.",
+      "clause": "binary-cayley-isometry",
+      "conclusion": "The encoded requirement is preservation of extended shortest-walk distance on every pair. For cycles these distances are finite, giving ordinary shortest-path isometry.",
+      "definitions": "Fin k → ZMod 2 gives the k-fold binary group. In exponent two the additive Cayley differences agree, so addCayley uses the stated adjacency on distinct vertices.",
+      "dependencies": "Mathlib provides the graph, distance and embedding types. The same binary adjacency rule is recorded in the fixed upstream file at lines 677–688.",
+      "hypotheses": "The connection set ranges over all subsets of the binary group and the map binder explicitly enforces injectivity.",
+      "nonvacuity": "The condition preserves positive distances for distinct vertices as well as zero on the diagonal. A dimension-two host with all nonzero generators realizes the triangle.",
+      "quantifiers": "For a fixed graph and dimension k the statement chooses a connection set S and an injective map f. The equality then holds for every pair of graph vertices.",
+      "scope_and_credit": "This is the isometric binary-host model used by the authors on pp. 2 and 4, with the freedom to choose S and with all-pairs distance preservation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order three the minimum is two. The empty-set infimum in ℕ is zero and cannot satisfy the prescribed positive value m − 1 for orders at least three.",
+      "clause": "least-dimension-definition",
+      "conclusion": "The expression gives the smallest admissible dimension. A least-element result provides both an embedding at that value and a lower bound for every feasible dimension.",
+      "definitions": "The set inside sInf contains exactly the dimensions admitted by the binary embedding helper. Its infimum is a minimum on a nonempty subset of ℕ.",
+      "dependencies": "The definition uses the binary isometry predicate and the natural infimum. The upstream IsLeast immediately yields the matching csInf equality.",
+      "hypotheses": "The dimensional claim applies to simple odd cycles of order at least three. That graph class has binary hosts by the universal upper bound cited on p. 4.",
+      "nonvacuity": "The fixed least-element theorem supplies an embedding in dimension m − 1, so the feasible set for each required graph is inhabited.",
+      "quantifiers": "For each graph the infimum ranges over all natural dimensions that admit an injective distance-preserving map for some connection set.",
+      "scope_and_credit": "The paper defines this binary minimum on p. 4, where it separately defines the general abelian host-order minimum ν.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The triangle is included. Even orders and order one are outside this clause. The natural difference m − 1 is positive on the whole stated range.",
+      "clause": "odd-cycle-dimension",
+      "conclusion": "The equality fixes the minimum at m − 1. The source gives this as the consequence of the interval lemma via the lower and upper bounds in Theorem 5.",
+      "definitions": "The graph cycleGraph m denotes the simple m-cycle at these orders. The minimum helper asks for dimensions that admit a binary Cayley isometric embedding.",
+      "dependencies": "Theorem 5 uses the interval lemma for the lower bound and [35] for attainment. The frozen proposition expresses both complete statements in a conjunction.",
+      "hypotheses": "The two premises cover exactly the simple odd cycles, with no covering-arc or small-order restriction on the second conjunct.",
+      "nonvacuity": "The result prescribes a concrete value. The fixed IsLeast proof gives an embedding at m − 1 and the lower bound on every competing binary dimension.",
+      "quantifiers": "The second conjunct ranges over each natural order m satisfying 3 ≤ m and Odd m, with a separate least-dimension assertion for each cycle.",
+      "scope_and_credit": "The dimension formula is the consequence explicitly named by the authors in Conjecture 1. TrureTuring’s later result proves it for the full range as its second conjunct.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "98cd9998a8340c727b303c568a866f9202177e1995bf3fc105e94bfcc9d1f749",
+  "repository": "lean4human/L4H-20261210-070955-1591-FokamSouopBitjokaOddCycleBinaryCayley",
+  "reviewer_operation": "site-review-GkLESlEFKBQmceb3TROdsQCGicKYAb6ucnHfrRwfrmI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the whole frozen statement and its definitions against arXiv:2607.07939v1, §1, §4 and §7. The two conjuncts exhaust Conjecture 1 and its stated consequence. The modulus, subset hypotheses, interval definition, strict inequality, cycle-order range and exact minimum agree. The covering-arc and finite cases retain their original partial credit. The Petersen and empirical dividend questions have their own coordinates.",
+  "source_digest": "ca0ec8608fa8be4f335a20ff362942beb56b274df6da1ed76f5be30e118d29a5",
+  "target_id": "proposition"
+}
