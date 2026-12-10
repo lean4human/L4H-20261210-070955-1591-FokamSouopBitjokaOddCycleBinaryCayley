@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-070955-1591-FokamSouopBitjokaOddCycleBinaryCayley",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive odd integer $m$ and every nonempty proper subset $X$ of $\\mathbb{Z}/m\\mathbb{Z}$, there is a cyclic interval $W$ such that\n\n$$\n|W\\triangle X|<\\min\\{|W|,\\,m-|W|\\}.\n$$\n\nThe conjecture states as a consequence that every odd integer $m\\ge 3$ satisfies\n\n$$\nk_{\\min}(C_m)=m-1,\n$$\n\nwhere $k_{\\min}(C_m)$ is the least dimension of a binary Cayley host admitting an isometric embedding of the cycle $C_m$.",
+          "title": "Fokam Souop and Bitjoka’s Conjecture 1 on Cyclic Intervals and the Binary Cayley Dimension of Odd Cycles",
+          "value": "The interval inequality rules out proper nonempty zero-sum relations among the edge increments of an isometrically embedded odd cycle. The resulting minimum dimension attains the universal binary upper bound of one less than the vertex count."
+        },
+        "zh": {
+          "statement": "对每个正奇整数 $m$ 和 $\\mathbb{Z}/m\\mathbb{Z}$ 的每个非空真子集 $X$，都存在一个循环区间 $W$，使得\n\n$$\n|W\\triangle X|<\\min\\{|W|,\\,m-|W|\\}.\n$$\n\n猜想还给出上述不等式的推论。对每个奇整数 $m\\ge 3$，都有\n\n$$\nk_{\\min}(C_m)=m-1,\n$$\n\n其中 $k_{\\min}(C_m)$ 是允许将圈图 $C_m$ 等距嵌入其中的二元凯莱宿主的最小维数。",
+          "title": "Fokam Souop 与 Bitjoka 关于循环区间和奇圈二元凯莱维数的猜想 1",
+          "value": "循环区间不等式排除了奇圈等距嵌入中由非空真边集形成的零和关系。所得最小维数达到二元宿主的一般上界，即顶点数减一。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Rigobert Fokam Souop",
+          "Laurent Bitjoka"
+        ],
+        "locator": "arXiv:2607.07939v1, §4, Conjecture 1, printed and PDF p. 11. The cyclic interval inequality is Lemma 3 (p. 10), and the dimension reduction is Theorem 5 (p. 11). The minimum is defined in §1 (p. 4).",
+        "path": "README.md",
+        "prior_credit": "Fokam Souop and Bitjoka prove the covering-arc case in Lemma 3, report exhaustive verification for odd m ≤ 17, and deduce the dimension formula in Theorem 5 whenever the interval lemma holds. TrureTuring’s fixed Lean theorem proves both clauses over their full ranges.",
+        "revision": "becdf436e10018c8d20ba8cbfc4afb591aca69ab",
+        "sha256": "ca0ec8608fa8be4f335a20ff362942beb56b274df6da1ed76f5be30e118d29a5"
+      },
+      "state": "preparing",
+      "target_digest": "f8ae7c922341f9bb6d26d2dba049f442d8710d0cec34d320593b95656f59c098"
+    }
+  }
 }
